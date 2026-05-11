@@ -1,0 +1,224 @@
+.session-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  min-height: calc(100dvh - 60px);
+  text-align: center;
+}
+
+.session-provider-info {
+  margin-bottom: 28px;
+  animation: fadeInUp 500ms var(--ease);
+}
+
+.provider-avatar-large {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: white;
+  margin: 0 auto 14px;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(13, 148, 136, 0.25);
+}
+
+.provider-avatar-large::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-200);
+  animation: ripple 2s ease infinite;
+}
+
+.provider-name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.provider-title {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ── Timer ── */
+.session-timer {
+  margin-bottom: 24px;
+  animation: fadeInUp 500ms var(--ease) 100ms both;
+}
+
+.timer-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 800;
+  color: var(--text-heading);
+  letter-spacing: -0.02em;
+  display: block;
+}
+
+.timer-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 4px;
+}
+
+/* ── Cost Ticker ── */
+.cost-ticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--accent-bg);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: var(--radius-full);
+  margin-bottom: 32px;
+  animation: fadeInUp 500ms var(--ease) 200ms both;
+}
+
+.cost-ticker-value {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #a16207;
+}
+
+.cost-ticker-label {
+  font-size: 0.8rem;
+  color: #a16207;
+}
+
+/* ── Call Status ── */
+.call-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: var(--urgency-low);
+  font-weight: 500;
+  animation: fadeIn 600ms var(--ease);
+}
+
+.call-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--urgency-low);
+  animation: pulse 1.5s ease infinite;
+}
+
+/* ── Call Controls ── */
+.call-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: fadeInUp 500ms var(--ease) 300ms both;
+}
+
+.call-btn {
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.call-btn-mute {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-heading);
+}
+
+.call-btn-mute:hover {
+  background: var(--primary-50);
+}
+
+.call-btn-mute.muted {
+  background: var(--urgency-high-bg);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #dc2626;
+}
+
+.call-btn-end {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
+  font-size: 1.8rem;
+}
+
+.call-btn-end:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 32px rgba(239, 68, 68, 0.4);
+}
+
+.call-btn-speaker {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-heading);
+}
+
+.call-btn-speaker:hover {
+  background: var(--primary-50);
+}
+
+.call-btn-speaker.active {
+  background: var(--primary-100);
+  border-color: var(--primary-200);
+  color: var(--primary-dark);
+}
+
+/* ── Session Disclaimer ── */
+.session-disclaimer {
+  margin-top: 32px;
+  padding: 12px 18px;
+  background: var(--accent-bg);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  color: #92400e;
+  max-width: 360px;
+  line-height: 1.5;
+  animation: fadeIn 600ms var(--ease) 400ms both;
+}
+
+/* ── Connecting State ── */
+.connecting-state {
+  animation: fadeInUp 500ms var(--ease);
+}
+
+.connecting-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+.connecting-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulse 1.2s ease infinite;
+}
+
+.connecting-dot:nth-child(2) { animation-delay: 200ms; }
+.connecting-dot:nth-child(3) { animation-delay: 400ms; }

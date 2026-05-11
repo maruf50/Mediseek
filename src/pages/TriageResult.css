@@ -1,0 +1,251 @@
+.triage-page {
+  flex: 1;
+  padding: 24px 20px 100px;
+  max-width: 700px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Emergency Alert ── */
+.emergency-alert {
+  background: linear-gradient(135deg, #fef2f2, #fee2e2);
+  border: 2px solid #fca5a5;
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  text-align: center;
+  margin-bottom: 24px;
+  animation: shake 400ms var(--ease), fadeInUp 500ms var(--ease);
+}
+
+.emergency-icon {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 12px;
+  animation: pulse 1.5s ease infinite;
+}
+
+.emergency-alert h2 {
+  color: #dc2626;
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.emergency-alert p {
+  color: #991b1b;
+  font-size: 0.938rem;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.emergency-numbers {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.emergency-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: #dc2626;
+  color: white;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+.emergency-number:hover {
+  background: #b91c1c;
+  transform: scale(1.05);
+  color: white;
+}
+
+/* ── Urgency Header ── */
+.urgency-header {
+  text-align: center;
+  margin-bottom: 28px;
+  animation: fadeInUp 500ms var(--ease);
+}
+
+.urgency-badge-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.urgency-badge-large.low {
+  background: var(--urgency-low-bg);
+  color: #15803d;
+}
+
+.urgency-badge-large.medium {
+  background: var(--urgency-medium-bg);
+  color: #a16207;
+}
+
+.urgency-badge-large.high {
+  background: var(--urgency-high-bg);
+  color: #dc2626;
+}
+
+.urgency-header h1 {
+  font-size: clamp(1.3rem, 3.5vw, 1.75rem);
+  margin-bottom: 8px;
+}
+
+/* ── Department Cards ── */
+.departments-section {
+  margin-bottom: 28px;
+}
+
+.departments-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.department-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 10px;
+  transition: all var(--transition);
+  animation: fadeInUp 500ms var(--ease) both;
+}
+
+.department-card:nth-child(2) { animation-delay: 80ms; }
+.department-card:nth-child(3) { animation-delay: 160ms; }
+.department-card:nth-child(4) { animation-delay: 240ms; }
+
+.department-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-200);
+}
+
+.department-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-50);
+  border-radius: var(--radius);
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.department-info h3 {
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.department-info .dept-bn {
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.department-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.department-rank {
+  margin-left: auto;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--border);
+  flex-shrink: 0;
+}
+
+/* ── Input Summary ── */
+.input-summary {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 28px;
+  animation: fadeInUp 500ms var(--ease) 200ms both;
+}
+
+.input-summary h3 {
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.summary-item {
+  padding: 10px;
+  background: var(--primary-50);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.summary-item-label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.summary-item-value {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-heading);
+}
+
+/* ── Action Buttons ── */
+.triage-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeInUp 500ms var(--ease) 300ms both;
+}
+
+.triage-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ── Disclaimer Bar ── */
+.disclaimer-bar {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: var(--accent-bg);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  color: #92400e;
+  text-align: center;
+  line-height: 1.5;
+  animation: fadeInUp 500ms var(--ease) 400ms both;
+}

@@ -1,0 +1,118 @@
+.rating-page {
+  flex: 1;
+  padding: 24px 20px 100px;
+  max-width: 500px;
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+}
+
+.rating-header {
+  margin-bottom: 28px;
+  animation: fadeInUp 500ms var(--ease);
+}
+
+.rating-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: white;
+  margin: 0 auto 14px;
+  box-shadow: 0 8px 24px rgba(13, 148, 136, 0.2);
+}
+
+.rating-header h1 { font-size: 1.4rem; margin-bottom: 4px; }
+.rating-header p { font-size: 0.9rem; color: var(--text-muted); }
+
+.stars-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  animation: fadeInUp 500ms var(--ease) 100ms both;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 2.8rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  filter: grayscale(1);
+  opacity: 0.3;
+  padding: 4px;
+}
+
+.star-btn:hover { transform: scale(1.15); }
+
+.star-btn.active {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.rating-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-heading);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.feedback-section {
+  text-align: left;
+  margin-bottom: 24px;
+  animation: fadeInUp 500ms var(--ease) 200ms both;
+}
+
+.feedback-section label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-heading);
+  margin-bottom: 8px;
+}
+
+.feedback-textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 0.938rem;
+  color: var(--text-heading);
+  resize: vertical;
+  outline: none;
+  transition: all var(--transition);
+}
+
+.feedback-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+.feedback-textarea::placeholder { color: var(--text-muted); }
+
+.rating-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeInUp 500ms var(--ease) 300ms both;
+}
+
+.rating-actions .btn { width: 100%; justify-content: center; }
+
+.rating-success {
+  animation: fadeInUp 500ms var(--ease);
+  padding: 40px 0;
+}
+
+.rating-success-icon { font-size: 4rem; display: block; margin-bottom: 16px; }
+.rating-success h2 { margin-bottom: 8px; }
+.rating-success p { color: var(--text-muted); margin-bottom: 24px; }

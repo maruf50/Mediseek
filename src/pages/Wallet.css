@@ -1,0 +1,280 @@
+.wallet-page {
+  flex: 1;
+  padding: 24px 20px 100px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Balance Card ── */
+.balance-card {
+  background: linear-gradient(135deg, var(--primary) 0%, #0e7770 50%, var(--primary-dark) 100%);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  color: white;
+  text-align: center;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(13, 148, 136, 0.3);
+  animation: fadeInUp 500ms var(--ease);
+}
+
+.balance-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 70%);
+  border-radius: 50%;
+}
+
+.balance-card::after {
+  content: '';
+  position: absolute;
+  bottom: -40%;
+  left: -20%;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 70%);
+  border-radius: 50%;
+}
+
+.balance-label {
+  font-size: 0.875rem;
+  opacity: 0.8;
+  display: block;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.balance-amount {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  font-weight: 800;
+  position: relative;
+  z-index: 1;
+  display: block;
+  letter-spacing: -0.03em;
+}
+
+.balance-currency {
+  font-size: 0.6em;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+/* ── Recharge Section ── */
+.recharge-section {
+  margin-bottom: 28px;
+  animation: fadeInUp 500ms var(--ease) 100ms both;
+}
+
+.recharge-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recharge-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.recharge-preset {
+  padding: 16px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font-sans);
+}
+
+.recharge-preset:hover {
+  border-color: var(--primary-200);
+  transform: translateY(-2px);
+}
+
+.recharge-preset.selected {
+  border-color: var(--primary);
+  background: var(--primary-100);
+}
+
+.recharge-amount {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  display: block;
+}
+
+.recharge-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  display: block;
+}
+
+/* Custom Amount */
+.custom-amount {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.custom-amount .input {
+  flex: 1;
+  border-radius: var(--radius);
+}
+
+/* ── Payment Methods ── */
+.payment-methods {
+  margin-bottom: 24px;
+  animation: fadeInUp 500ms var(--ease) 200ms both;
+}
+
+.payment-methods h3 {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.payment-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font-sans);
+}
+
+.payment-option:hover {
+  border-color: var(--primary-200);
+}
+
+.payment-option.selected {
+  border-color: var(--primary);
+  background: var(--primary-100);
+}
+
+.payment-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.payment-icon.bkash {
+  background: #e2136e;
+  color: white;
+}
+
+.payment-icon.nagad {
+  background: #f16522;
+  color: white;
+}
+
+.payment-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-heading);
+}
+
+/* ── Transaction History ── */
+.transactions-section {
+  animation: fadeInUp 500ms var(--ease) 300ms both;
+}
+
+.transactions-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+}
+
+.transaction-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.transaction-icon.credit {
+  background: var(--urgency-low-bg);
+}
+
+.transaction-icon.debit {
+  background: var(--urgency-high-bg);
+}
+
+.transaction-details {
+  flex: 1;
+}
+
+.transaction-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-heading);
+  display: block;
+}
+
+.transaction-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.transaction-amount {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.transaction-amount.credit {
+  color: #15803d;
+}
+
+.transaction-amount.debit {
+  color: #dc2626;
+}

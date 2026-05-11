@@ -1,0 +1,60 @@
+.disclaimer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(12, 31, 29, 0.5);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 300ms var(--ease);
+}
+
+.disclaimer-modal {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  animation: fadeInUp 400ms var(--ease);
+  text-align: center;
+}
+
+.disclaimer-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.disclaimer-modal h2 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  color: var(--text-heading);
+}
+
+.disclaimer-modal p {
+  font-size: 0.938rem;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.disclaimer-highlight {
+  background: var(--urgency-medium-bg);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin: 16px 0;
+  font-size: 0.875rem;
+  color: #92400e;
+  line-height: 1.6;
+}
+
+.disclaimer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
