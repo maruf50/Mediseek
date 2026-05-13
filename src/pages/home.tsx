@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Search, Clock, BarChart3 } from 'lucide-react';
 import { symptoms, symptomCategories } from '../data/symptoms';
 import { runTriage } from '../engine/triage';
 import type { Duration, Severity, TriageResult } from '../types';
@@ -82,7 +83,7 @@ function Home() {
 
       {/* Search Bar */}
       <div className="symptom-search">
-        <span className="symptom-search-icon" aria-hidden="true">🔍</span>
+        <span className="symptom-search-icon" aria-hidden="true"><Search size={18} /></span>
         <input
           className="input"
           type="text"
@@ -139,7 +140,7 @@ function Home() {
       <div className="symptom-grid" role="group" aria-label="Available symptoms">
         {filteredSymptoms.length === 0 ? (
           <div className="empty-symptoms">
-            <span>🔍</span>
+            <span><Search size={24} /></span>
             No symptoms found for "{searchQuery}"
           </div>
         ) : (
@@ -161,7 +162,7 @@ function Home() {
       {/* Duration & Severity */}
       <div className="control-row">
         <div className="control-card">
-          <h3>⏱️ Duration</h3>
+          <h3><Clock size={16} style={{ verticalAlign: 'middle', marginRight: 6 }} />Duration</h3>
           <div className="control-options">
             {(['hours', 'days', 'weeks', 'months'] as Duration[]).map(d => (
               <button
@@ -177,7 +178,7 @@ function Home() {
         </div>
 
         <div className="control-card">
-          <h3>📊 Severity</h3>
+          <h3><BarChart3 size={16} style={{ verticalAlign: 'middle', marginRight: 6 }} />Severity</h3>
           <div className="control-options">
             {(['mild', 'moderate', 'severe'] as Severity[]).map(s => (
               <button
@@ -201,7 +202,8 @@ function Home() {
           disabled={selectedSymptoms.length === 0}
           id="check-now-btn"
         >
-          🔍 Check Now — লক্ষণ বিশ্লেষণ করুন
+          <Search size={16} style={{ verticalAlign: 'middle', marginRight: 6 }} />
+          Check Now — লক্ষণ বিশ্লেষণ করুন
         </button>
         <p className="submit-hint">
           {selectedSymptoms.length === 0

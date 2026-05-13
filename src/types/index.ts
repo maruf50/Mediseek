@@ -21,7 +21,7 @@ export interface Department {
   id: string;
   name: string;
   nameBn: string;
-  icon: string; // emoji
+  icon: string; // lucide icon name
   description: string;
 }
 

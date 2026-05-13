@@ -1,20 +1,20 @@
 import type { Department } from '../types';
 
 export const departments: Department[] = [
-  { id: 'medicine', name: 'Internal Medicine', nameBn: 'মেডিসিন', icon: '🩺', description: 'General health issues, fever, infections, chronic diseases' },
-  { id: 'cardiology', name: 'Cardiology', nameBn: 'হৃদরোগ', icon: '❤️', description: 'Heart and cardiovascular problems' },
-  { id: 'pulmonology', name: 'Pulmonology', nameBn: 'বক্ষব্যাধি', icon: '🫁', description: 'Lung and respiratory issues' },
-  { id: 'gastroenterology', name: 'Gastroenterology', nameBn: 'পরিপাকতন্ত্র', icon: '🫃', description: 'Digestive system problems' },
-  { id: 'orthopedics', name: 'Orthopedics', nameBn: 'অর্থোপেডিক্স', icon: '🦴', description: 'Bone, joint, and muscle issues' },
-  { id: 'neurology', name: 'Neurology', nameBn: 'স্নায়ুরোগ', icon: '🧠', description: 'Brain and nervous system disorders' },
-  { id: 'dermatology', name: 'Dermatology', nameBn: 'চর্মরোগ', icon: '🧴', description: 'Skin conditions and diseases' },
-  { id: 'ent', name: 'ENT (Ear, Nose, Throat)', nameBn: 'নাক-কান-গলা', icon: '👂', description: 'Ear, nose, and throat issues' },
-  { id: 'urology', name: 'Urology', nameBn: 'মূত্ররোগ', icon: '🫘', description: 'Urinary tract and kidney issues' },
-  { id: 'ophthalmology', name: 'Ophthalmology', nameBn: 'চক্ষু', icon: '👁️', description: 'Eye problems and vision issues' },
-  { id: 'psychiatry', name: 'Psychiatry', nameBn: 'মানসিক স্বাস্থ্য', icon: '🧘', description: 'Mental health and psychological issues' },
-  { id: 'dental', name: 'Dental Surgery', nameBn: 'দন্তচিকিৎসা', icon: '🦷', description: 'Teeth and oral health' },
-  { id: 'emergency', name: 'Emergency Medicine', nameBn: 'জরুরি বিভাগ', icon: '🚨', description: 'Life-threatening emergencies' },
-  { id: 'general-surgery', name: 'General Surgery', nameBn: 'সার্জারি', icon: '🔪', description: 'Surgical evaluation and procedures' },
+  { id: 'medicine', name: 'Internal Medicine', nameBn: 'মেডিসিন', icon: 'stethoscope', description: 'General health issues, fever, infections, chronic diseases' },
+  { id: 'cardiology', name: 'Cardiology', nameBn: 'হৃদরোগ', icon: 'heart-pulse', description: 'Heart and cardiovascular problems' },
+  { id: 'pulmonology', name: 'Pulmonology', nameBn: 'বক্ষব্যাধি', icon: 'wind', description: 'Lung and respiratory issues' },
+  { id: 'gastroenterology', name: 'Gastroenterology', nameBn: 'পরিপাকতন্ত্র', icon: 'pill', description: 'Digestive system problems' },
+  { id: 'orthopedics', name: 'Orthopedics', nameBn: 'অর্থোপেডিক্স', icon: 'bone', description: 'Bone, joint, and muscle issues' },
+  { id: 'neurology', name: 'Neurology', nameBn: 'স্নায়ুরোগ', icon: 'brain', description: 'Brain and nervous system disorders' },
+  { id: 'dermatology', name: 'Dermatology', nameBn: 'চর্মরোগ', icon: 'droplets', description: 'Skin conditions and diseases' },
+  { id: 'ent', name: 'ENT (Ear, Nose, Throat)', nameBn: 'নাক-কান-গলা', icon: 'ear', description: 'Ear, nose, and throat issues' },
+  { id: 'urology', name: 'Urology', nameBn: 'মূত্ররোগ', icon: 'droplet', description: 'Urinary tract and kidney issues' },
+  { id: 'ophthalmology', name: 'Ophthalmology', nameBn: 'চক্ষু', icon: 'eye', description: 'Eye problems and vision issues' },
+  { id: 'psychiatry', name: 'Psychiatry', nameBn: 'মানসিক স্বাস্থ্য', icon: 'sparkles', description: 'Mental health and psychological issues' },
+  { id: 'dental', name: 'Dental Surgery', nameBn: 'দন্তচিকিৎসা', icon: 'smile', description: 'Teeth and oral health' },
+  { id: 'emergency', name: 'Emergency Medicine', nameBn: 'জরুরি বিভাগ', icon: 'alert-triangle', description: 'Life-threatening emergencies' },
+  { id: 'general-surgery', name: 'General Surgery', nameBn: 'সার্জারি', icon: 'scissors', description: 'Surgical evaluation and procedures' },
 ];
 
 // Maps symptom IDs to department IDs (ranked by relevance)

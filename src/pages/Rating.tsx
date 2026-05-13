@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { PartyPopper, Stethoscope, Star } from 'lucide-react';
 import './Rating.css';
 
 const RATING_LABELS = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
@@ -19,7 +20,7 @@ function Rating() {
     return (
       <main className="rating-page">
         <div className="rating-success">
-          <span className="rating-success-icon">🎉</span>
+          <span className="rating-success-icon"><PartyPopper size={40} /></span>
           <h2>Thank You!</h2>
           <p>Your feedback helps improve MediSeek</p>
           <button className="btn btn-primary btn-lg" onClick={() => navigate('/')} id="home-after-rating">
@@ -33,7 +34,7 @@ function Rating() {
   return (
     <main className="rating-page">
       <section className="rating-header">
-        <div className="rating-avatar">👨‍⚕️</div>
+        <div className="rating-avatar"><Stethoscope size={32} /></div>
         <h1>Rate Your Guide</h1>
         <p>How was your session with Md. Ariful Islam?</p>
       </section>
@@ -47,7 +48,7 @@ function Rating() {
             id={`star-${star}`}
             aria-label={`${star} star`}
           >
-            ⭐
+            <Star size={28} fill={star <= score ? 'currentColor' : 'none'} />
           </button>
         ))}
       </div>

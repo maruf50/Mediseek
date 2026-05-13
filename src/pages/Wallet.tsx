@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Wallet as WalletIcon, CreditCard, ArrowUp, ArrowDown, ClipboardList } from 'lucide-react';
 import type { PaymentMethod } from '../types';
 import './Wallet.css';
 
@@ -37,7 +38,7 @@ function Wallet() {
 
       {/* Recharge */}
       <section className="recharge-section">
-        <h2>💰 Recharge Wallet</h2>
+        <h2><WalletIcon size={18} style={{ verticalAlign: 'middle', marginRight: 6 }} />Recharge Wallet</h2>
 
         <div className="recharge-presets">
           {rechargePresets.map(preset => (
@@ -68,7 +69,7 @@ function Wallet() {
 
       {/* Payment Methods */}
       <section className="payment-methods">
-        <h3>💳 Payment Method</h3>
+        <h3><CreditCard size={16} style={{ verticalAlign: 'middle', marginRight: 6 }} />Payment Method</h3>
         <div className="payment-options">
           <button
             className={`payment-option ${paymentMethod === 'bkash' ? 'selected' : ''}`}
@@ -101,11 +102,11 @@ function Wallet() {
 
       {/* Transaction History */}
       <section className="transactions-section">
-        <h2>📋 Transaction History</h2>
+        <h2><ClipboardList size={18} style={{ verticalAlign: 'middle', marginRight: 6 }} />Transaction History</h2>
         {MOCK_TRANSACTIONS.map(txn => (
           <div className="transaction-item" key={txn.id}>
             <div className={`transaction-icon ${txn.type}`}>
-              {txn.type === 'credit' ? '⬆️' : '⬇️'}
+              {txn.type === 'credit' ? <ArrowUp size={16} /> : <ArrowDown size={16} />}
             </div>
             <div className="transaction-details">
               <span className="transaction-title">{txn.title}</span>

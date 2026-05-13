@@ -1,5 +1,7 @@
 import { useLocation, useNavigate, Navigate } from 'react-router-dom';
+import { Check, Building2, Zap, Building, Stethoscope, Star, ArrowLeft } from 'lucide-react';
 import type { TriageResult } from '../types';
+import DeptIcon from '../components/DeptIcon';
 import './SessionSummary.css';
 
 interface SummaryState {
@@ -36,7 +38,7 @@ function SessionSummary() {
     <main className="summary-page">
       {/* Success Header */}
       <section className="summary-header">
-        <div className="summary-check">✓</div>
+        <div className="summary-check"><Check size={32} /></div>
         <h1>Session Complete</h1>
         <p>Here's your guidance summary</p>
       </section>
@@ -44,11 +46,13 @@ function SessionSummary() {
       {/* Summary Cards */}
       <div className="summary-cards">
         <div className="summary-card">
-          <div className="summary-card-icon">🏥</div>
+          <div className="summary-card-icon"><Building2 size={22} /></div>
           <div className="summary-card-content">
             <span className="summary-card-label">Recommended Specialist</span>
             <span className="summary-card-value">
-              {topDept ? `${topDept.icon} ${topDept.name}` : 'General Medicine'}
+              {topDept ? (
+                <><DeptIcon name={topDept.icon} size={16} /> {topDept.name}</>
+              ) : 'General Medicine'}
             </span>
             <span className="summary-card-sub">
               {topDept?.nameBn || 'মেডিসিন'}
@@ -57,7 +61,7 @@ function SessionSummary() {
         </div>
 
         <div className="summary-card">
-          <div className="summary-card-icon">⚡</div>
+          <div className="summary-card-icon"><Zap size={22} /></div>
           <div className="summary-card-content">
             <span className="summary-card-label">Urgency Level</span>
             <span className="summary-card-value" style={{
@@ -70,7 +74,7 @@ function SessionSummary() {
         </div>
 
         <div className="summary-card">
-          <div className="summary-card-icon">🏢</div>
+          <div className="summary-card-icon"><Building size={22} /></div>
           <div className="summary-card-content">
             <span className="summary-card-label">Suggested Facility</span>
             <span className="summary-card-value">
@@ -80,7 +84,7 @@ function SessionSummary() {
         </div>
 
         <div className="summary-card">
-          <div className="summary-card-icon">👨‍⚕️</div>
+          <div className="summary-card-icon"><Stethoscope size={22} /></div>
           <div className="summary-card-content">
             <span className="summary-card-label">Guide</span>
             <span className="summary-card-value">Md. Ariful Islam</span>
@@ -108,14 +112,16 @@ function SessionSummary() {
           onClick={() => navigate('/rating', { state })}
           id="rate-provider-btn"
         >
-          ⭐ Rate Your Guide
+          <Star size={16} style={{ verticalAlign: 'middle', marginRight: 6 }} />
+          Rate Your Guide
         </button>
         <button
           className="btn btn-secondary"
           onClick={() => navigate('/')}
           id="back-home-btn"
         >
-          ← Back to Home
+          <ArrowLeft size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+          Back to Home
         </button>
       </div>
     </main>

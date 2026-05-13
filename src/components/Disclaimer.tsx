@@ -1,3 +1,4 @@
+import { ShieldPlus } from 'lucide-react';
 import './Disclaimer.css';
 
 interface DisclaimerProps {
@@ -9,7 +10,7 @@ function Disclaimer({ onAccept, onCancel }: DisclaimerProps) {
   return (
     <div className="disclaimer-overlay" role="dialog" aria-modal="true" aria-label="Disclaimer">
       <div className="disclaimer-modal">
-        <span className="disclaimer-icon" aria-hidden="true">⚕️</span>
+        <span className="disclaimer-icon" aria-hidden="true"><ShieldPlus size={32} /></span>
         <h2>Important Notice</h2>
         <p>Please read before proceeding</p>
 
