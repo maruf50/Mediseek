@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Stethoscope, Loader2, CheckCircle, ArrowLeft, ArrowRight } from 'lucide-react';
 import './Login.css';
 
 function Login() {
@@ -61,7 +62,7 @@ function Login() {
     <div className="login-page">
       <div className="login-container">
         <div className="login-brand">
-          <div className="login-logo">🩺</div>
+          <div className="login-logo"><Stethoscope size={36} /></div>
           <h1>Medi<span>Seek</span></h1>
           <p>সঠিক ডাক্তার খুঁজুন, সঠিক সময়ে</p>
         </div>
@@ -98,7 +99,11 @@ function Login() {
                 disabled={phone.length < 10 || loading}
                 id="send-otp-btn"
               >
-                {loading ? '⏳ Sending OTP...' : 'Send OTP →'}
+                {loading ? (
+                  <><Loader2 size={16} className="spin-icon" /> Sending OTP...</>
+                ) : (
+                  <>Send OTP <ArrowRight size={16} style={{ verticalAlign: 'middle', marginLeft: 4 }} /></>
+                )}
               </button>
             </>
           ) : (
@@ -128,8 +133,8 @@ function Login() {
               </div>
 
               {loading && (
-                <p style={{ textAlign: 'center', color: 'var(--primary)', fontWeight: 500 }}>
-                  ✅ Verifying...
+                <p style={{ textAlign: 'center', color: 'var(--primary)', fontWeight: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                  <CheckCircle size={16} /> Verifying...
                 </p>
               )}
 
@@ -159,7 +164,8 @@ function Login() {
                 onClick={() => { setStep('phone'); setOtp(['', '', '', '', '', '']); }}
                 id="change-number-btn"
               >
-                ← Change Number
+                <ArrowLeft size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+                Change Number
               </button>
             </div>
           )}

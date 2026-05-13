@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { Stethoscope, Mic, MicOff, Phone, Volume2, VolumeX, ShieldPlus } from 'lucide-react';
 import type { TriageResult } from '../types';
 import './Session.css';
 
@@ -51,7 +52,7 @@ function Session() {
     return (
       <main className="session-page">
         <div className="connecting-state">
-          <div className="provider-avatar-large">🩺</div>
+          <div className="provider-avatar-large"><Stethoscope size={32} /></div>
           <span className="provider-name" style={{ marginTop: '16px' }}>Finding a guide...</span>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '8px' }}>
             Connecting you with an available provider
@@ -70,7 +71,7 @@ function Session() {
     <main className="session-page">
       {/* Provider Info */}
       <div className="session-provider-info">
-        <div className="provider-avatar-large">👨‍⚕️</div>
+        <div className="provider-avatar-large"><Stethoscope size={32} /></div>
         <span className="provider-name">Md. Ariful Islam</span>
         <span className="provider-title">Medical Student, BSMMU</span>
       </div>
@@ -101,7 +102,7 @@ function Session() {
           id="mute-btn"
           aria-label={isMuted ? 'Unmute' : 'Mute'}
         >
-          {isMuted ? '🔇' : '🎤'}
+          {isMuted ? <MicOff size={22} /> : <Mic size={22} />}
         </button>
 
         <button
@@ -110,7 +111,7 @@ function Session() {
           id="end-call-btn"
           aria-label="End call"
         >
-          📞
+          <Phone size={22} />
         </button>
 
         <button
@@ -119,13 +120,14 @@ function Session() {
           id="speaker-btn"
           aria-label={isSpeaker ? 'Speaker off' : 'Speaker on'}
         >
-          {isSpeaker ? '🔊' : '🔈'}
+          {isSpeaker ? <Volume2 size={22} /> : <VolumeX size={22} />}
         </button>
       </div>
 
       {/* Disclaimer */}
       <div className="session-disclaimer">
-        ⚕️ This is a guidance session only. The provider will not diagnose, prescribe,
+        <ShieldPlus size={14} style={{ verticalAlign: 'middle', marginRight: 4, flexShrink: 0 }} />
+        This is a guidance session only. The provider will not diagnose, prescribe,
         or recommend treatment. They can only suggest which specialist and facility to visit.
       </div>
     </main>
